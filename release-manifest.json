@@ -1,0 +1,279 @@
+{
+  "files": {
+    "README_AR.md": {
+      "sha256": "01988cb2cd1f051bc7a250308d7b433ca6c8495224a329382f1ac5a9309d40b8",
+      "size": 7978
+    },
+    "README_UPDATE_FIX_AR.md": {
+      "sha256": "96b7ae791bd444ee359c646daf4d13c8667007ac0a7cfff246d730b28d1c03e5",
+      "size": 2905
+    },
+    "agent_core.py": {
+      "sha256": "1aec8e8c9fa335d1c25d0298381fe7e37f36f26bfe0b9fea9298bb7baa42d0c5",
+      "size": 44267
+    },
+    "agent_tools.py": {
+      "sha256": "d62d3ab6afb028b7b9733a557efdab701ef7562d35b0ec76c39f9778923f25e3",
+      "size": 28190
+    },
+    "build_setup.bat": {
+      "sha256": "c6cc8ef585bcfe69f8e945ebe9992482a880c7ae2c1c3074db8f236f8243fe3c",
+      "size": 1245
+    },
+    "build_windows.bat": {
+      "sha256": "57ef891ac5c29fa36f495c8e2e7b3e34768b427ca3450a2010ce705da0eacd71",
+      "size": 1208
+    },
+    "chat_store.py": {
+      "sha256": "1a3e256ff8f348123ac76bdc19dbfd47427f9cab69a834354e658c955f63917d",
+      "size": 14704
+    },
+    "check_ollama.py": {
+      "sha256": "8eda9746386b231959d6c7ecd6a025d52a82b7ab7c2887c3255bae70f86ebb0b",
+      "size": 3111
+    },
+    "install.bat": {
+      "sha256": "066429c568526dca354c9be2071ffa31e9b4e093bf152471e5fd21d6e96792b7",
+      "size": 1341
+    },
+    "install_offline_voice.bat": {
+      "sha256": "3e456edcc377801e4665127586e0018bdcaa5d31c6e2b020e0706a570b1e4c44",
+      "size": 490
+    },
+    "instance_lock.py": {
+      "sha256": "daf30072309013708172f55d84cfaaa8161deac048b5dff66caa0f4f23f6508c",
+      "size": 1371
+    },
+    "keyboard_shortcuts.py": {
+      "sha256": "ab8affeac8eb58d370232d2a527ab3747d49e062e2002fa448d6622298844024",
+      "size": 652
+    },
+    "main.py": {
+      "sha256": "772dd7b5849447529bb2c173b4611bc2c39462cd5568758bcf730d86898d33d0",
+      "size": 144
+    },
+    "packaging/SmartAgent.ico": {
+      "sha256": "f4960e3c2b8a2e4c3935f235f3682b2864cda09b717bc2b7337080fedaae785c",
+      "size": 19795
+    },
+    "packaging/SmartAgent.iss": {
+      "sha256": "32596e37053968c130a2566bfc2ec4326365ee1fa88c0b6a317c0eefbb4cdd11",
+      "size": 1336
+    },
+    "packaging/SmartAgent.spec": {
+      "sha256": "c7df33a6c6229701e5de98fceccb4e2550138f4cd95e47cbbd0021962283525a",
+      "size": 1965
+    },
+    "paths.py": {
+      "sha256": "0fc4472ac06b300b799264cc3b7504b0017ac18d591cd3a9c7664aab1ce5e205",
+      "size": 798
+    },
+    "prepare_offline_voice.bat": {
+      "sha256": "fc386c9ca468046041c6273be8fad9708fec00f8b8b74f307bf69544fd4c5a9c",
+      "size": 672
+    },
+    "prepare_offline_voice.py": {
+      "sha256": "4ae9406e4d7eb160351472cb15fb8c88caa4002e244feb60fe72bcbc883c4bd1",
+      "size": 1073
+    },
+    "prepare_windows_lock.py": {
+      "sha256": "cd5e0e2fcad1d6ec4e73c037f6dc9f4e6e4117cde2ea57f6ee98fe43edd93e65",
+      "size": 6039
+    },
+    "process_guard.py": {
+      "sha256": "0fe44ca255b69cb395ed3fd3f1b1e69d0c922999d7a3893042491bdf3f14002a",
+      "size": 6193
+    },
+    "public_http.py": {
+      "sha256": "4a53e63ac297f099e57579528524c3fa2ee648cf112c97b6b08a82b08cfd4d49",
+      "size": 3370
+    },
+    "repair_whisper.bat": {
+      "sha256": "90aea0dc8935a78cf196c90523c6aa11e7b87ce33de528554f73a977193b4556",
+      "size": 922
+    },
+    "requirements-build.txt": {
+      "sha256": "25c69564e92d2b8f0133a7c23a717301df756dcee0960dee66f298331f7ac3b1",
+      "size": 89
+    },
+    "requirements.txt": {
+      "sha256": "efbad572bd240db03fc87cf7cb6c43a3aafa52c7a25a81521d2ed3e32eeffab4",
+      "size": 262
+    },
+    "restore_backup.py": {
+      "sha256": "28b738dec836b376b4f1500c2ca9d590915090a547fd109fb4fd7a17570f73fc",
+      "size": 2266
+    },
+    "run.bat": {
+      "sha256": "ddd22c8cbe38c82010da813e214e6f1208dfe66ef9f829a310e896f0a94b6e23",
+      "size": 525
+    },
+    "security_paths.py": {
+      "sha256": "989803cccf3fdd587911a9cd9e563d6bc939b8f60f347984ea9a5dd6650c900a",
+      "size": 2451
+    },
+    "skill_agents.py": {
+      "sha256": "e2390bbfc43457aa1e9ac887f78d099ec02733427503fea799922b7c3a50c577",
+      "size": 2014
+    },
+    "tests/test_agent_core.py": {
+      "sha256": "cc9744b61702396aeb5941f83eab31726d05482ecf0bdac63e7aa60ea41c5e15",
+      "size": 5241
+    },
+    "tests/test_agent_tools.py": {
+      "sha256": "c37c6a1c53a71bd1822b033123b84cd81f57876b350529501cef3ce310a65053",
+      "size": 1720
+    },
+    "tests/test_archive_agent.py": {
+      "sha256": "c3b011ff48f6892b7fd954cd8788d8cccd4caa792f98bf1868e9766eee636a73",
+      "size": 5889
+    },
+    "tests/test_engine_v100.py": {
+      "sha256": "de1e71992acaf85f8e7cae8f2a6c4b7380df473d469e889e742850e4c3231eb9",
+      "size": 6648
+    },
+    "tests/test_keyboard_shortcuts.py": {
+      "sha256": "a70ca35f14bf556ae10d77ee9062c0029c3a03ae707ae76b36b50b9c50e4fd2c",
+      "size": 981
+    },
+    "tests/test_long_read_v085.py": {
+      "sha256": "2227bf64523adaff57b06daca9f58aeb6769721745f5346a2d8d3af34ceae801",
+      "size": 727
+    },
+    "tests/test_multi_chat.py": {
+      "sha256": "53809212be1fb4629d18ea50320e225029d4c1292575b795efce08fa96f921d4",
+      "size": 5124
+    },
+    "tests/test_multi_chat_http.py": {
+      "sha256": "3a51658bf61676a8257d04d8eb61ace32b5ec8b5b648453a802f9dcc33c56edc",
+      "size": 2685
+    },
+    "tests/test_project_review_v085.py": {
+      "sha256": "22bfed5f9d9af5d5c9f6fb9a09a1728b920e81a0380bdf59995be8ca2581c3fd",
+      "size": 5521
+    },
+    "tests/test_release_v100.py": {
+      "sha256": "29816f0fa1e7012619089f12929a7063b666b8c16a01b374017839b79c5401ba",
+      "size": 1842
+    },
+    "tests/test_review_integrity_v092.py": {
+      "sha256": "9570c39ea0968bbe7310ab42a04cc7b4bbdbcbdf610cece4bf8c78ac66d57c2a",
+      "size": 6323
+    },
+    "tests/test_review_reliability_v092.py": {
+      "sha256": "5e2ffc1b6f276325f165e6c9c16c6f2836fa67e892635fa8d58992aa3c3e65f6",
+      "size": 6587
+    },
+    "tests/test_session_v100.py": {
+      "sha256": "480b5708365e4b594db147100f04d771ffabeb2f122798e66d2376cc04e9ad29",
+      "size": 8238
+    },
+    "tests/test_tools_v100.py": {
+      "sha256": "0dbb9966a57b289e9a2ca97c13e5ec97b727a1a930ce3a14f885416cf1ec2d61",
+      "size": 7113
+    },
+    "tests/test_ui_regression_node.js": {
+      "sha256": "3070f487bca6afec00c4c749c6293b58536eb638481d65312956502f822c81bc",
+      "size": 8720
+    },
+    "tests/test_ui_text.py": {
+      "sha256": "d31df649be5418c03d77f1fe733694daf3b5f1203c77225f5eada9dd66c84c66",
+      "size": 1589
+    },
+    "tests/test_update_safe.py": {
+      "sha256": "3260b85df0daf78511f5fb38a725aaebe6985da934f97072b39c7418baf6e550",
+      "size": 6241
+    },
+    "tests/test_voice.py": {
+      "sha256": "5b62e68f1ceb1aefd75ebaa03390f17b37a7120fe4745a43e58fb08b8cdc464d",
+      "size": 5075
+    },
+    "tests/test_voice_compat.py": {
+      "sha256": "4a9881bb0a44cec747d79155ce850d40b23eedfd1fbd6f470fd74048d6f5eca7",
+      "size": 3504
+    },
+    "tests/test_voice_models_v082.py": {
+      "sha256": "a75f09be9b97f8475168c0d18ddb99f015697e1239574ffec16220f74034e203",
+      "size": 4583
+    },
+    "tests/test_voice_v08.py": {
+      "sha256": "0a65ade3e11c7cb00227775dc96e2b3e4368037de5cae847949f8691083b4e15",
+      "size": 5375
+    },
+    "tests/test_voice_v100.py": {
+      "sha256": "ece43aa936a0b601af8852a293e4855cba5e4914f74c6adef65c1b9c365fecf3",
+      "size": 2452
+    },
+    "tests/test_web_ui.py": {
+      "sha256": "201300b83385a9b13d1418e0a996333a9547125d7937d5a051db61f53391a6be",
+      "size": 5561
+    },
+    "tests/test_workflow_v09.py": {
+      "sha256": "b7c761664675cb0be0b8cbad044bf7b03f8e9e4cd6c77ca7b068344cae6b9fb9",
+      "size": 8821
+    },
+    "tests/test_workspace_files.py": {
+      "sha256": "0f3a7ba40d13a039665798ea7e2d11a276d44843319017f88fcc908db616969d",
+      "size": 6221
+    },
+    "tool_results.py": {
+      "sha256": "6f42f308d96558c05e3da4336298cc0645124783ef85795d9557496b8af7d4b3",
+      "size": 2013
+    },
+    "ui_text.py": {
+      "sha256": "517c355e652a34828bbe0773c9a7eda5db1cd2ec76bf35f0002ffba5f6b64841",
+      "size": 1303
+    },
+    "update_existing.bat": {
+      "sha256": "0d80ae978662eced96f89a8028ef3ecbe37ffd3f9c9f9decc364d3af72902253",
+      "size": 1540
+    },
+    "update_safe.py": {
+      "sha256": "e208fa9fc350907f0d1ae47af31d287a4d5b92c68fa151428f7b60fe8864e4e7",
+      "size": 17925
+    },
+    "version.py": {
+      "sha256": "273d5dd57b45ff0086e91c2ab2f9d27d4961eceff1accd506e8826e72c260ef5",
+      "size": 100
+    },
+    "voice_engine.py": {
+      "sha256": "739d1bfaac862c79c9ee9bad57cff3e97d98da65530f0d3cd7da74009d733156",
+      "size": 5140
+    },
+    "voice_setup.py": {
+      "sha256": "b74182090e2c66bdcf7507a6a34aee5a1b29a959501f3c16c801738e336f2389",
+      "size": 12888
+    },
+    "web_ui.py": {
+      "sha256": "926b578b5ec78f8ea2ede3e535e3bc66c8dfac5d5c87265c79db978716950e20",
+      "size": 41772
+    },
+    "webui/app.js": {
+      "sha256": "c1bd7d7c53427f0622df3656c88e97d616acdec26468f24c8474abe64e9f6bcc",
+      "size": 67284
+    },
+    "webui/index.html": {
+      "sha256": "094542b6b4aec765d3d85d985fdb2d7acbb79b43ea8cee7ccb3138d2b25e80a3",
+      "size": 15148
+    },
+    "webui/style.css": {
+      "sha256": "b0bc2d56f2d1cac6b2696d8cfb6ab055766ef4953b888472d56ee4f92cd3fed6",
+      "size": 32817
+    },
+    "workflow_engine.py": {
+      "sha256": "ff8b8b8c5518308fde7393d9da19f2a9f5acebb4a024d20a1889ef83d5778ee7",
+      "size": 24007
+    },
+    "workflow_preview.png": {
+      "sha256": "db452074ca73e86a227bb00af94c9f9cba5b605e2f4fcc23c2f99c0eb48020c1",
+      "size": 107212
+    },
+    "workspace_files.py": {
+      "sha256": "5c131a9d4fca4cfdc82a6e18421b8ce8be95037a2522db6ca605854177e7f3e6",
+      "size": 12938
+    }
+  },
+  "product": "SmartAgent",
+  "schema": 1,
+  "version": "1.0.0"
+}

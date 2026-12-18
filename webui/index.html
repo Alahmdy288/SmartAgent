@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>SmartAgent {{SMARTAGENT_VERSION}} | الوكيل الذكي الشامل</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body dir="rtl">
+  <div class="app-shell" dir="rtl">
+    <aside class="sidebar" id="sidebar" dir="rtl" aria-label="إعدادات الوكيل">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">✦</div>
+        <div><div class="brand-name">SmartAgent</div><div class="brand-caption">الوكيل الذكي الشامل</div></div>
+      </div>
+      <div class="version">SmartAgent {{SMARTAGENT_VERSION}} · واجهة عملية</div>
+      <button id="themeBtn" class="theme-button" type="button" aria-pressed="false">☾ الوضع الداكن</button>
+      <button id="newChatBtn" class="new-chat" type="button" title="إنشاء محادثة مستقلة"><span aria-hidden="true">＋</span> محادثة جديدة</button>
+      <div class="section-line chat-section"><span>المحادثات المحفوظة</span><small id="chatCount">0</small></div>
+      <input id="searchChats" class="chat-search" type="search" dir="rtl" placeholder="ابحث في عناوين المحادثات…" aria-label="البحث في المحادثات">
+      <nav id="chatList" class="chat-list" aria-label="قائمة المحادثات"></nav>
+      <details id="settingsDetails" class="settings-pane"><summary>إعدادات النموذج والمشروع</summary>
+
+      <label class="field"><span>نموذج Ollama</span><input id="model" dir="ltr" spellcheck="false" value="qwen3.5:9b-q4_K_M" placeholder="اسم النموذج"></label>
+      <label class="field"><span>عنوان Ollama المحلي</span><input id="ollama_url" dir="ltr" spellcheck="false" value="http://127.0.0.1:11434"></label>
+      <label class="field"><span>مجلد المشروع على Windows</span><input id="workspace" dir="ltr" spellcheck="false" placeholder="C:\Users\...\SmartAgent_Workspace"></label>
+      <label class="check-field"><input id="autoContinue" type="checkbox" checked> استكمال تلقائي للجولات غير المكتملة (حد أقصى 3 جولات)</label>
+      <label class="field"><span>أقصى عدد خطوات التنفيذ</span><input id="max_steps" type="number" min="1" max="60" value="40" dir="ltr"></label>
+      </details>
+      <details id="voiceDetails" class="settings-pane"><summary>إعدادات المحادثة الصوتية</summary>
+        <label class="field"><span>طريقة التعرف على كلامك</span>
+          <select id="speechMode" dir="rtl">
+            <option value="browser">المتصفح (قد يتطلب الإنترنت)</option>
+            <option value="local">Whisper محلي (اختياري)</option>
+          </select></label>
+        <label class="field"><span>لغة التعرف على الكلام</span>
+          <select id="transcriptLanguage" dir="rtl">
+            <option value="ar">العربية</option>
+            <option value="en">الإنجليزية</option>
+            <option value="auto">تلقائي (Whisper؛ حسب اللهجة أدناه في المتصفح)</option>
+          </select>
+        </label>
+        <label class="field"><span>اللهجة عند استخدام المتصفح</span>
+          <select id="speechLocale" dir="rtl">
+            <option value="ar-SA">العربية</option>
+            <option value="ar-YE">العربية - اليمن</option>
+            <option value="ar-EG">العربية - مصر</option>
+            <option value="en-US">الإنجليزية</option>
+          </select></label>
+        <label class="field"><span>نموذج Whisper للتعرف على كلامك</span>
+          <select id="localModel" dir="ltr" aria-describedby="modelHint">
+            <option value="tiny">tiny - خفيف وسريع</option>
+            <option value="base" selected>base - متوازن</option>
+            <option value="small">small - أفضل للعربية</option>
+            <option value="medium">medium - أدق وأبطأ</option>
+            <option value="large-v3">large-v3 - دقة أعلى وموارد كبيرة</option>
+          </select>
+        </label>
+        <div id="modelHint" class="voice-setup-status">يمكنك تغيير النموذج دون حذف النموذج السابق. النماذج غير المحمّلة لا تُنزّل تلقائياً.</div>
+        <label class="field"><span>صوت ردّ الوكيل</span><select id="ttsVoice" dir="rtl"><option value="auto">تلقائي - صوت عربي متاح</option></select></label>
+        <button id="testVoiceBtn" type="button" class="voice-tool-button subtle">▶ تجربة صوت الرد</button>
+        <label class="check-field"><input id="autoSendVoice" type="checkbox" checked> طلب تأكيد الإرسال بعد تحويل الكلام إلى نص</label>
+        <label class="check-field"><input id="voiceReplies" type="checkbox" checked> الرد صوتياً فقط بعد استخدام الميكروفون (الرسائل المكتوبة صامتة)</label>
+        <div class="voice-toolbox" aria-label="تثبيت Whisper وفحص الميكروفون">
+          <div id="whisperStatus" class="voice-setup-status" role="status">جارٍ التحقق من Whisper المحلي…</div><div id="cachedWhisperModels" class="voice-setup-status" role="status"></div>
+          <button id="installWhisperBtn" type="button" class="voice-tool-button">تنزيل وتثبيت Whisper</button>
+          <button id="testMicBtn" type="button" class="voice-tool-button subtle">فحص الميكروفون</button>
+          <div id="micDiagnostic" class="voice-setup-status" role="status"></div>
+        </div>
+        <button id="healthBtn" type="button" class="health-button">فحص اتصال Ollama</button>
+        <div id="healthResult" class="health-result" role="status">لم يتم الفحص بعد</div>
+        <p class="voice-privacy">في وضع المتصفح، قد يعتمد التعرف على خدمة سحابية ويتوقف بسبب الشبكة أو عدم دعم العربية. زر «فحص الميكروفون» يختبر جهاز الإدخال دون إرسال التسجيل. استخدم Whisper المحلي عند تعطل تعرف المتصفح. تنزيل Whisper اختياري ويبدأ فقط بعد ضغط زر التثبيت.</p>
+      </details>
+      
+      <div class="sidebar-bottom"><span class="circle"></span> واجهة محلية؛ قد تتصل الأدوات الخارجية والميزات الصوتية بالإنترنت عند استخدامها</div>
+    </aside>
+    <main class="main" dir="rtl">
+      <header class="topbar" dir="rtl">
+        <div class="heading"><button id="toggleSidebar" class="toggle-sidebar" type="button" aria-label="إظهار الإعدادات" aria-controls="sidebar" aria-expanded="true">☰</button><div><h1 id="currentChatTitle">الوكيل الذكي الشامل</h1><p id="currentChatDescription">محادثاتك ومشاريعك في مساحة عمل واحدة</p></div></div>
+        <div class="top-actions"><button id="filesBtn" class="files-trigger" type="button" aria-controls="filesBackdrop" aria-expanded="false">📁 الملفات والمشاريع</button><span class="release-label">RTL {{SMARTAGENT_VERSION}}</span><span class="status" id="status" role="status" aria-live="polite"><i></i><span id="statusText">جاهز</span></span></div>
+      </header>
+      <div class="connection-notice" id="connectionNotice" role="alert" hidden></div>
+      <button id="pendingApprovalLink" class="pending-link" type="button" hidden>افتح المحادثة التي تنتظر موافقتك</button>
+      <section class="conversation" id="conversation" aria-label="المحادثة" dir="rtl">
+        <div class="chat-width" id="messages" dir="rtl" role="log" aria-live="polite" aria-relevant="additions">
+          <div class="empty" id="welcome"><div class="welcome-mark">✦</div><h2>محادثة جديدة</h2><p>يمكنني إنشاء المشاريع وكتابة الأكواد والبحث وتنفيذ المهام بالأدوات، مع طلب موافقتك عند الحاجة.</p><div class="sample">مثال: أنشئ برنامج حسابات وديون بواجهة عربية واحفظه في مجلد المشروع.</div></div>
+        </div>
+      </section>
+      <section class="review-panel" id="reviewProgress" aria-labelledby="reviewProgressTitle" hidden>
+        <details>
+          <summary id="reviewProgressTitle">أدلة المراجعة وتغطية الملفات</summary>
+          <div class="review-container">
+            <div id="reviewStats" class="review-stats"></div>
+            <progress id="reviewReadMeter" max="1" value="0" aria-label="الملفات المقروءة بالكامل"></progress>
+            <div id="reviewSummary" role="status" aria-live="polite"></div>
+            <div id="reviewTests" class="review-tests"></div>
+            <details><summary>تفاصيل الملفات المستهدفة</summary><ul class="review-file-list" id="reviewFileList"></ul></details>
+          </div>
+        </details>
+      </section>
+      <div class="task-outcome" id="taskOutcome" role="status" hidden></div>
+      <div class="review-exports" id="reviewExports" hidden aria-label="تصدير التقرير">
+        <span>تصدير آخر تقرير</span>
+        <button id="exportReviewMd" type="button">Markdown</button>
+        <button id="exportReviewHtml" type="button">HTML</button>
+        <button id="exportReviewJson" type="button">JSON</button>
+      </div>
+      <section class="activity-container" dir="rtl"><details id="activityDetails"><summary>سجل التنفيذ <span id="activityCount">0</span></summary><div id="activity" class="activity" dir="rtl"></div></details></section>
+      <div class="bottom-dock" dir="rtl">
+        <form id="sendForm" class="composer" dir="rtl">
+          <label for="message" class="sr-only">اكتب المهمة</label>
+          <textarea id="message" dir="rtl" lang="ar" rows="2" spellcheck="true" placeholder="اكتب رسالتك أو المهمة التي تريد تنفيذها…" autofocus></textarea>
+          <div id="voiceState" class="voice-state" role="status" aria-live="polite">اضغط زر الميكروفون وتحدث لطلب تنفيذ مهمة.</div>
+          <div class="compose-footer" dir="rtl"><div class="controls"><button id="micBtn" class="mic" type="button" aria-label="بدء التسجيل الصوتي" aria-pressed="false">🎙️ تحدث</button><button id="sendBtn" class="send" type="submit"><span>إرسال</span><span aria-hidden="true">➤</span></button><button id="stopBtn" class="stop" type="button" disabled>إيقاف</button><button id="continueBtn" class="continue-task" type="button" hidden>↻ متابعة المهمة</button></div><div class="hint">Enter للإرسال <span>·</span> Shift+Enter لسطر جديد</div></div>
+        </form>
+        
+      </div>
+    </main>
+  </div>
+
+  <div id="filesBackdrop" class="files-backdrop" hidden>
+    <div class="files-overlay" id="filesOverlay"></div>
+    <aside id="filesPanel" class="files-panel" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="filesTitle">
+      <div class="files-head">
+        <div><h2 id="filesTitle">الملفات والمشاريع</h2><p>الرفع والتنزيل من مجلد مشروع المحادثة الحالية</p></div>
+        <button id="closeFilesBtn" type="button" class="file-close" aria-label="إغلاق الملفات">×</button>
+      </div>
+      <div class="files-project-path" id="filesWorkspace" dir="ltr"></div>
+      <section class="imported-projects" id="projectsSection" dir="rtl">
+        <div class="projects-heading"><strong>المشاريع المستوردة</strong><small>اختر المشروع الذي سيقرأه الوكيل ويعدّله</small></div>
+        <div id="importedProjects" class="imported-project-list"></div>
+      </section>
+      <div class="upload-zone" id="dropZone">
+        <div class="upload-symbol">⇧</div>
+        <strong>اسحب الملفات أو مشروع ZIP هنا</strong>
+        <small>أو اختر الملفات من جهازك</small>
+        <input id="uploadInput" type="file" multiple hidden>
+        <button type="button" id="chooseFilesBtn" class="file-primary">اختيار ملفات للرفع</button>
+        <label class="unpack-row"><input id="extractZip" type="checkbox" checked> فك ملفات ZIP داخل projects تلقائياً</label>
+        <small>بعد رفع ZIP سيُختار مجلد الكود تلقائياً لهذه المحادثة. لا يُشغّل أي ملف تلقائياً.</small>
+      </div>
+      <div class="project-review-actions" id="projectReviewActions" hidden>
+        <span id="activeProjectName"></span>
+        <button type="button" id="reviewProjectBtn" class="file-primary">🔎 راجع هذا المشروع</button>
+      </div>
+      <div class="file-progress" id="fileProgress" role="status" aria-live="polite">جاهز لنقل الملفات.</div>
+      <div class="files-toolbar"><strong>ملفات مساحة العمل</strong><div><button id="refreshFilesBtn" type="button">⟳ تحديث</button><button id="exportProjectBtn" type="button" class="file-primary">↓ تنزيل المشروع ZIP</button></div></div>
+      <div class="files-breadcrumb"><button id="filesRootBtn" type="button">الجذر</button><button id="filesBackBtn" type="button">المجلد السابق</button><span id="filesLocation" dir="auto">/</span></div>
+      <div id="fileList" class="workspace-file-list"></div>
+      <div class="files-foot">تظهر ملفات المجلد المفتوح فقط، وليس كل الشجرة مرة واحدة. ملفات التصدير تستبعد مجلدات البيئات المؤقتة وملفات الأسرار الشائعة. اختبر أي مشروع مستورد قبل تشغيله.</div>
+    </aside>
+  </div>
+
+  <div id="approvalBackdrop" class="modal-backdrop" hidden>
+    <section class="modal" dir="rtl" role="dialog" aria-modal="true" aria-labelledby="approvalTitle">
+      <div class="modal-icon">!</div><h2 id="approvalTitle">مطلوب موافقتك</h2>
+      <p>يريد الوكيل تنفيذ الإجراء التالي على جهازك. افحص التفاصيل قبل السماح.</p>
+      <strong id="approvalTool"></strong><pre id="approvalDetails" dir="ltr"></pre>
+      <div class="modal-actions" dir="rtl"><button type="button" id="rejectApproval" class="stop">رفض</button><button type="button" id="allowApproval" class="send">السماح لهذه المرة</button></div>
+    </section>
+  </div>
+  <div id="toast" class="toast" aria-live="assertive" hidden></div>
+</body>
+</html>

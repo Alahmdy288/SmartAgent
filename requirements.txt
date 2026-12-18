@@ -1,0 +1,8 @@
+# Direct application dependencies; exact version constraints.
+# Use prepare_windows_lock.py to resolve transitives into a per-platform hashed wheel lock.
+requests==2.32.5
+beautifulsoup4==4.13.4
+playwright==1.54.0
+pyautogui==0.9.54
+pillow==11.3.0
+packaging==25.0
